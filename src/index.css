@@ -1,0 +1,4 @@
+/* Global resets / font smoothing only — everything else lives in App.css */
+* {
+  margin: 0;
+}

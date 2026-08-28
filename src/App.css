@@ -1,0 +1,300 @@
+/* =====================================================================
+   App.css — same visual design as the vanilla-JS version, just moved
+   into a regular CSS file that main.jsx imports. Nothing React-specific
+   here — CSS works exactly the same whether or not React is involved.
+   ===================================================================== */
+
+:root{
+  --ink:#12151C;
+  --ink-2:#1B2029;
+  --paper:#EEF0F1;
+  --paper-dim:#C9CDD3;
+  --amber:#F5B942;
+  --amber-dim:#7A5E22;
+  --teal:#2E8B7C;
+  --crimson:#D7263D;
+  --line: rgba(238,240,241,0.14);
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Work Sans', sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--sans);
+  min-height:100vh;
+  line-height:1.5;
+}
+a{color:var(--amber);}
+
+header{
+  padding:2.2rem 1.5rem 1.2rem;
+  max-width:920px;
+  margin:0 auto;
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:0.6rem;
+}
+h1{
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:2.1rem;
+  margin:0 0 0.5rem;
+  letter-spacing:-0.01em;
+}
+h1 span{color:var(--paper-dim); font-weight:400;}
+.lede{
+  color:var(--paper-dim);
+  font-size:0.98rem;
+  max-width:56ch;
+}
+
+main{
+  max-width:920px;
+  margin:0 auto;
+  padding:2rem 1.5rem 4rem;
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+}
+
+.card{
+  background:var(--ink-2);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:1.5rem;
+}
+label{
+  display:block;
+  font-family:var(--mono);
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--paper-dim);
+  margin-bottom:0.6rem;
+}
+textarea{
+  width:100%;
+  min-height:170px;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:0.9rem;
+  font-family:var(--sans);
+  font-size:0.98rem;
+  resize:vertical;
+}
+textarea:focus, button:focus, .history-item:focus{
+  outline:2px solid var(--amber);
+  outline-offset:2px;
+}
+.actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:1rem;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.hint{
+  font-size:0.82rem;
+  color:var(--paper-dim);
+}
+button.scan{
+  font-family:var(--mono);
+  font-weight:600;
+  font-size:0.85rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  background:var(--amber);
+  color:var(--ink);
+  border:none;
+  border-radius:3px;
+  padding:0.75rem 1.4rem;
+  cursor:pointer;
+  transition:transform 0.12s ease;
+}
+button.scan:hover{transform:translateY(-1px);}
+button.scan:active{transform:translateY(0);}
+
+.report{
+  position:relative;
+  background:var(--paper);
+  color:#1c1f24;
+  border-radius:6px;
+  padding:1.6rem 1.6rem 1.8rem;
+  overflow:hidden;
+}
+.report-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:1rem;
+  margin-bottom:1rem;
+  flex-wrap:wrap;
+}
+.report-title{
+  font-family:var(--mono);
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:#5b6270;
+}
+.score-line{
+  font-family:var(--mono);
+  font-size:0.95rem;
+  color:#3a4150;
+}
+
+.stamp{
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:1.05rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  border:3px solid currentColor;
+  border-radius:4px;
+  padding:0.35rem 0.9rem;
+  transform:rotate(-4deg);
+  display:inline-block;
+  animation:stampIn 0.28s ease-out;
+}
+@keyframes stampIn{
+  0%{transform:rotate(-4deg) scale(1.4); opacity:0;}
+  100%{transform:rotate(-4deg) scale(1); opacity:1;}
+}
+.stamp.low{color:var(--teal);}
+.stamp.medium{color:#8a6d1f;}
+.stamp.high{color:var(--crimson);}
+
+.annotated{
+  font-family:var(--mono);
+  font-size:0.92rem;
+  white-space:pre-wrap;
+  background:#E2E5E4;
+  border:1px solid #cfd3d1;
+  border-radius:4px;
+  padding:1rem;
+  margin:1rem 0;
+  line-height:1.7;
+}
+mark{
+  background:var(--amber);
+  color:#1c1f24;
+  padding:0 0.15em;
+  border-radius:2px;
+}
+mark.severe{background:#f0a2ac;}
+
+.findings-title{
+  font-family:var(--mono);
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:#5b6270;
+  margin:1.4rem 0 0.6rem;
+}
+.finding{
+  display:flex;
+  gap:0.7rem;
+  padding:0.55rem 0;
+  border-top:1px solid #d7dad8;
+  font-size:0.92rem;
+}
+.finding:first-of-type{border-top:none;}
+.finding .wt{
+  font-family:var(--mono);
+  font-weight:600;
+  min-width:2.2rem;
+}
+.no-findings{
+  font-size:0.92rem;
+  color:#5b6270;
+  padding:0.4rem 0;
+}
+
+.history-title{
+  font-family:var(--mono);
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--paper-dim);
+  margin-bottom:0.8rem;
+}
+.history-empty{
+  color:var(--paper-dim);
+  font-size:0.9rem;
+}
+.history-list{
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+}
+.history-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  background:var(--ink-2);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:0.7rem 0.9rem;
+  cursor:pointer;
+  text-align:left;
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:0.88rem;
+  width:100%;
+}
+.history-item:hover{border-color:var(--amber-dim);}
+.history-snippet{
+  color:var(--paper-dim);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  flex:1;
+}
+.history-badge{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:0.2rem 0.5rem;
+  border-radius:3px;
+  flex-shrink:0;
+}
+.history-badge.low{background:rgba(46,139,124,0.18); color:var(--teal);}
+.history-badge.medium{background:rgba(245,185,66,0.18); color:var(--amber);}
+.history-badge.high{background:rgba(215,38,61,0.18); color:#ef6b7c;}
+.clear-history{
+  background:none;
+  border:none;
+  color:var(--paper-dim);
+  font-family:var(--sans);
+  font-size:0.82rem;
+  text-decoration:underline;
+  cursor:pointer;
+  padding:0;
+  margin-top:0.9rem;
+}
+
+footer{
+  max-width:920px;
+  margin:0 auto;
+  padding:0 1.5rem 3rem;
+  color:var(--paper-dim);
+  font-size:0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .stamp{animation:none;}
+  button.scan{transition:none;}
+}
